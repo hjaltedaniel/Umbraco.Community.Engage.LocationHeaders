@@ -17,7 +17,7 @@ The defaults target **Umbraco Cloud** location headers. You can also configure h
 
 ## Installation
 
-Install the matching major version of Umbraco Engage on your Umbraco 13, 17, or 18 website, then add this package from NuGet:
+Install the matching major version of Umbraco Engage on your Umbraco 13, 17, 18, or 19 website, then add this package from NuGet:
 
 `dotnet add package Umbraco.Community.Engage.LocationHeaders`
 
@@ -61,6 +61,7 @@ County and province both use `CF-Region` by default, so they contain the same va
 | 13.x | 13.x | 8 |
 | 17.x | 17.x | 10 |
 | 18.x | 18.x | 10 |
+| 19.x | 19.x | 11 |
 
 Umbraco 17 and 18 use the same .NET 10 assembly. Versions outside this table have not been verified.
 

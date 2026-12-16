@@ -8,24 +8,25 @@ using Umbraco.Engage.Data.Analytics.Collection.Pageview;
 using Umbraco.Engage.Infrastructure.Analytics.Processing.Extractors;
 using Xunit;
 
-public class Umbraco18CompatibilityTests
+public class UmbracoCompatibilityTests
 {
     [Fact]
-    public void ComposerRegistersExtractorWithUmbraco18()
+    public void ComposerRegistersExtractorWithUmbraco()
     {
         var services = new ServiceCollection();
         services.AddSingleton<IConfiguration>(new ConfigurationBuilder().Build());
+        services.AddSingleton(Mock.Of<IRawPageviewLocationExtractor>());
         var builder = new Mock<IUmbracoBuilder>();
         builder.SetupGet(x => x.Services).Returns(services);
 
         new EngageLocationComposer().Compose(builder.Object);
         using var provider = services.BuildServiceProvider();
 
-        Assert.IsType<HttpHeaderLocationExtractor>(provider.GetRequiredService<IRawPageviewLocationExtractor>());
+        Assert.IsType<HttpHeaderLocationExtractor>(Assert.Single(provider.GetServices<IRawPageviewLocationExtractor>()));
     }
 
     [Fact]
-    public void ExtractorReadsEngage18Pageviews()
+    public void ExtractorReadsEngagePageviews()
     {
         var pageview = new Mock<IRawPageview>();
         pageview.SetupGet(x => x.IpAddress).Returns("203.0.113.1");

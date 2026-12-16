@@ -39,6 +39,7 @@ jobs:
           dotnet-version: |
             8.0.x
             10.0.x
+            11.0.x
       - name: Pack tagged version
         run: dotnet pack src/Umbraco.Community.Engage.LocationHeaders.csproj --configuration Release --output artifacts/packages -p:GeneratePackageOnBuild=false -p:PackageVersion=$env:RELEASE_VERSION
       - name: Authenticate to NuGet with Trusted Publishing
